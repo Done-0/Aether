@@ -4,7 +4,7 @@ title: Privacy Policy — Aether
 
 # Privacy Policy
 
-Updated November 21, 2026 · Application version 0.1.9
+Updated November 29, 2026 · Application version 0.1.10
 
 This policy covers the Aether browser extension, its companion runtime, and its command-line and MCP interfaces. Aether requires no Aether account. Conversations and files are stored on the machine running the runtime; tasks can send information to the services described below. Aether does not operate a conversation relay, sell user data, or use it for advertising or model training. The product includes no remote analytics or tracking service.
 
@@ -16,12 +16,13 @@ The browser stores preferences, pairing state, page associations and drafts. Att
 
 The runtime stores conversations, responses, tool results, attachments, annotations, workspace files, generated files, presets, memories, skills, workflows, goals, plans and evidence. Depending on the pages and files you use, these materials may contain personal details, private communications, authentication information, or financial or health information. Token activity is calculated locally from saved model usage records. Diagnostic logs record status, timing, usage and errors, with credential-field filtering; tool records and error text can still contain sensitive information.
 
-API keys and custom request headers are stored in local configuration files and used for requests to your configured model services. These files rely on operating-system access controls, not application-level encryption or a system keychain.
+API keys, custom request headers and MCP authorization credentials are stored in local configuration files and used with the model services and connectors you configure. These files rely on operating-system access controls, not application-level encryption or a system keychain.
 
 ## Services that receive information
 
 - **Model services:** your configured provider receives instructions, tool definitions, conversation context, relevant memories and workspace information, and the page text, screenshots, files, quotations or results used in a task. Summarizing older context also sends that material to the provider. Returned reasoning may be stored and sent back as required by its API. Retention, caching and training practices depend on that provider and your settings.
 - **Search and websites:** queries go to the search services used, including Bing, Baidu, 360, DuckDuckGo, arXiv, Wikipedia, Stack Exchange and GitHub. Browser requests may use your existing website login. Network inspection can read request and response bodies; filtering credential headers does not remove sensitive content from those bodies.
+- **Connectors:** a configured remote MCP service receives connection information and the arguments for tools invoked on that service. Arguments can contain task content, page text or files needed by the chosen tool. Authorization requests go to the service and its identity provider; returned tool data can be saved in the conversation and sent to the configured model. Local stdio connectors run the command you configure on the runtime device and may access local resources or contact external services with that process’s permissions.
 - **Images and downloads:** site icons and expanded source previews can contact external servers. Remote Markdown images load after you click their loading control. Model catalogs, connection checks and installer or update downloads contact the configured provider, GitHub or update endpoint. Network-enabled code may contact other services or package registries. When verifying a proxy's synthetic DNS address, the runtime may send the destination hostname to Cloudflare or Google DNS.
 
 These services receive ordinary connection information, including IP addresses and requested URLs, and apply their own policies. If you contact support, we receive the message and materials you choose to send; public issue reports are visible to others.
@@ -36,7 +37,7 @@ Code execution follows the selected permissions and available platform isolation
 
 ## Your controls and retention
 
-You can stop tasks, remove page references or model providers, and manage saved conversations, files, memories, skills and workflows. Stopping or recalling a message cannot undo website changes or recall data already transmitted.
+You can stop tasks, remove page references or model providers, manage saved conversations, files, memories, skills and workflows, and disable or delete connectors. Deleting a connector removes its locally stored configuration and credentials; access granted on the service may also need to be revoked in that service’s account settings. Stopping or recalling a message cannot undo website changes or recall data already transmitted.
 
 Saved content remains until deleted. Deleting a conversation removes its associated transcript, attachments, annotations, artifacts and evidence. Recalling messages does not delete their attachments or generated files. Deleting a workspace removes its files. Separate saved copies, exports, backups and third-party records remain; diagnostic logs rotate separately.
 
@@ -50,7 +51,7 @@ We update this policy when data handling changes. For privacy questions, contact
 
 # 隐私政策
 
-更新日期：2026 年 11 月 21 日 · 适用应用版本：0.1.9
+更新日期：2026 年 11 月 29 日 · 适用应用版本：0.1.10
 
 本政策适用于 Aether 浏览器扩展、配套运行时，以及命令行和 MCP 接口。使用 Aether 无需注册 Aether 账号。会话和文件保存在运行时所在设备上；任务可能向下述服务发送相关信息。Aether 不运营对话中转服务，不出售用户数据，也不将其用于广告或模型训练。产品未接入远程统计或跟踪服务。
 
@@ -62,12 +63,13 @@ Aether 对通过 Chrome API 获取的信息的使用和转移遵守 [Chrome 网�
 
 运行时保存会话、回复、工具结果、附件、注释、工作空间文件、生成文件、预设、记忆、技能、工作流、目标、计划和证据。根据你使用的页面和文件，这些材料可能包含个人信息、私人通信、身份验证信息，以及财务或健康信息。Token 活动根据保存的模型用量在本地计算。诊断日志记录状态、耗时、用量和错误，并过滤凭据字段；工具记录和错误文本仍可能含有敏感信息。
 
-API 密钥和自定义请求头保存在本地配置文件中，用于请求你配置的模型服务。文件依赖操作系统的访问权限保护，未采用应用层加密或系统钥匙串存储。
+API 密钥、自定义请求头和 MCP 授权凭据保存在本地配置文件中，用于请求你配置的模型服务和连接器。文件依赖操作系统的访问权限保护，未采用应用层加密或系统钥匙串存储。
 
 ## 会接收信息的服务
 
 - **模型服务：** 你配置的提供方会收到指令、工具定义、会话上下文、相关记忆和工作空间信息，以及任务使用的页面文本、截图、文件、引用或结果。整理较早上下文时，也会将相应材料发送给提供方。模型返回的思考内容可能被保存，并按接口要求回传。数据保留、缓存和训练规则取决于该提供方及你的设置。
 - **搜索与网站：** 查询会发送给实际使用的搜索服务，包括 Bing、百度、360、DuckDuckGo、arXiv、Wikipedia、Stack Exchange 和 GitHub。浏览器请求可能使用已有网站登录态。网络检查可以读取请求和响应正文；过滤凭据头不代表正文中的敏感内容也被移除。
+- **连接器：** 配置的远程 MCP 服务会收到连接信息及向其调用的工具参数，其中可能包含所选工具需要的任务内容、页面文本或文件。授权请求发送给该服务及其身份认证服务；工具返回内容可保存在会话中并发送给所选模型。本地 stdio 连接器在运行时设备上执行你配置的命令，可按该进程的权限访问本地资源或联系其他服务。
 - **图片与下载：** 网站图标和展开的来源预览可能访问外部服务器。远程 Markdown 图片在点击加载入口后获取。模型目录、连接检查、安装包和更新下载会访问配置的提供方、GitHub 或更新地址。允许联网的代码可能访问其他服务或软件包仓库；核验代理返回的合成 DNS 地址时，运行时可能向 Cloudflare 或 Google DNS 发送目标域名。
 
 这些服务会收到 IP 地址、请求网址等正常连接信息，并适用各自的政策。联系支持时，我们会收到你主动发送的消息和材料；公开问题报告可被其他人查看。
@@ -82,7 +84,7 @@ API 密钥和自定义请求头保存在本地配置文件中，用于请求你�
 
 ## 你的控制与数据保留
 
-你可以停止任务、移除页面引用或模型提供方，管理已保存的会话、文件、记忆、技能和工作流。停止任务或撤回消息，不能撤销已发生的网站修改，也不能收回已发送的数据。
+你可以停止任务、移除页面引用或模型提供方，管理已保存的会话、文件、记忆、技能和工作流，并停用或删除连接器。删除连接器会移除本机配置与凭据；第三方服务上已授予的权限可能还需到该服务的账号设置中撤销。停止任务或撤回消息，不能撤销已发生的网站修改，也不能收回已发送的数据。
 
 保存的内容保留至删除。删除会话会移除其记录、附件、注释、产物和证据。撤回消息不会删除附件或生成文件；删除工作空间会移除其中的文件。单独保存的副本、导出、备份和第三方记录仍会保留，诊断日志另行轮换。
 
