@@ -4,7 +4,7 @@ title: Privacy Policy — Aether
 
 # Privacy Policy
 
-Updated November 29, 2026 · Application version 0.1.10
+Updated December 1, 2026 · Application version 0.1.11
 
 This policy covers the Aether browser extension, its companion runtime, and its command-line and MCP interfaces. Aether requires no Aether account. Conversations and files are stored on the machine running the runtime; tasks can send information to the services described below. Aether does not operate a conversation relay, sell user data, or use it for advertising or model training. The product includes no remote analytics or tracking service.
 
@@ -39,7 +39,7 @@ Code execution follows the selected permissions and available platform isolation
 
 You can stop tasks, remove page references or model providers, manage saved conversations, files, memories, skills and workflows, and disable or delete connectors. Deleting a connector removes its locally stored configuration and credentials; access granted on the service may also need to be revoked in that service’s account settings. Stopping or recalling a message cannot undo website changes or recall data already transmitted.
 
-Saved content remains until deleted. Deleting a conversation removes its associated transcript, attachments, annotations, artifacts and evidence. Recalling messages does not delete their attachments or generated files. Deleting a workspace removes its files. Separate saved copies, exports, backups and third-party records remain; diagnostic logs rotate separately.
+Saved content remains until deleted. Deleting a conversation removes its associated transcript, attachments, annotations, artifacts and evidence. Recalling messages does not delete their attachments or generated files. Deleting a workspace removes its files. Separate saved copies, exports, backups and third-party records remain; diagnostic logs rotate separately. After a transcript is fully validated, unreferenced image sidecars are removed; rebuildable image-delivery copies are cleared at runtime startup or shutdown, and sandbox dependency caches follow LRU and disk-budget cleanup. Referenced images, delivered artifacts and workspace files are not part of cache eviction.
 
 Updates preserve user data. Uninstalling the extension does not remove the runtime's data directory, and removing runtime program files does not erase that data. For complete removal, delete extension data, runtime data and any retained copies separately.
 
@@ -51,7 +51,7 @@ We update this policy when data handling changes. For privacy questions, contact
 
 # 隐私政策
 
-更新日期：2026 年 11 月 29 日 · 适用应用版本：0.1.10
+更新日期：2026 年 12 月 1 日 · 适用应用版本：0.1.11
 
 本政策适用于 Aether 浏览器扩展、配套运行时，以及命令行和 MCP 接口。使用 Aether 无需注册 Aether 账号。会话和文件保存在运行时所在设备上；任务可能向下述服务发送相关信息。Aether 不运营对话中转服务，不出售用户数据，也不将其用于广告或模型训练。产品未接入远程统计或跟踪服务。
 
@@ -86,7 +86,7 @@ API 密钥、自定义请求头和 MCP 授权凭据保存在本地配置文件�
 
 你可以停止任务、移除页面引用或模型提供方，管理已保存的会话、文件、记忆、技能和工作流，并停用或删除连接器。删除连接器会移除本机配置与凭据；第三方服务上已授予的权限可能还需到该服务的账号设置中撤销。停止任务或撤回消息，不能撤销已发生的网站修改，也不能收回已发送的数据。
 
-保存的内容保留至删除。删除会话会移除其记录、附件、注释、产物和证据。撤回消息不会删除附件或生成文件；删除工作空间会移除其中的文件。单独保存的副本、导出、备份和第三方记录仍会保留，诊断日志另行轮换。
+保存的内容保留至删除。删除会话会移除其记录、附件、注释、产物和证据。撤回消息不会删除附件或生成文件；删除工作空间会移除其中的文件。单独保存的副本、导出、备份和第三方记录仍会保留，诊断日志另行轮换。完整验证转录后会清理无引用的图像 sidecar；运行时启动或关闭时会回收可重建的临时图片投影，沙箱依赖缓存按 LRU 和磁盘预算自动回收。仍被消息引用的图像、已交付产物和工作空间文件不受缓存回收影响。
 
 更新保留用户数据。卸载扩展不会删除运行时数据目录，移除运行时程序也不等于删除数据。需要彻底移除时，请分别清理扩展数据、运行时数据及保留的副本。
 
